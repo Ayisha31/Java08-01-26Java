@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple JavaScript Animations</title>
+    <style>
+        body {
+         font-family: Arial;
+          padding: 20px; 
+          }
+        .example { 
+        border: 1px solid #ddd;
+        padding: 15px; 
+        margin: 15px 0; 
+        }
+        .box {
+         width: 100px;
+          height: 100px;
+           background: #d53891; 
+           margin: 10px 0;
+            }
+        button { 
+        padding: 8px 15px;
+         margin: 5px; 
+         }
+        .mobile {
+         display: none; 
+         }
+        
+        /* Responsive */
+        @media (max-width: 600px) {
+            .desktop { display: none; }
+            .mobile { display: block; }
+        }
+    </style>
+</head>
+<body style="background-color: aquamarine;">
+    <h1>JavaScript Animations</h1>
+    
+    <!-- Task 1: Move left to right -->
+    <div class="example">
+        <h2>1. Move Left to Right</h2>
+        <div id="box1" class="box"></div>
+        <button onclick="moveBox()">Start Moving</button>
+    </div>
+    
+    <!-- Task 2: Loading text -->
+    <div class="example">
+        <h2>2. Loading Animation</h2>
+        <p id="loadingText">Loading</p>
+        <button onclick="startLoading()">Start Loading</button>
+        <button onclick="stopLoading()">Stop Loading</button>
+    </div>
+    
+    <!-- Task 3: Fade in slide up -->
+    <div class="example">
+        <h2>3. Fade In & Slide Up</h2>
+        <div id="fadeBox" class="box" style="opacity:0; transform:translateY(50px);">Hello!</div>
+        <button onclick="fadeSlide()">Show Box</button>
+    </div>
+    
+    <!-- Task 4: Button click animation -->
+    <div class="example">
+        <h2>4. Click Animation</h2>
+        <button onclick="clickAnimation()">Click Me!</button>
+        <div id="clickBox" class="box"></div>
+    </div>
+    
+    <!-- Task 5: Flip card -->
+    <div class="example">
+        <h2>5. Flip Card</h2>
+        <div id="flipCard" class="box" style="background:#e74c3c;"></div>
+        <button onclick="flipCard()">Flip Card</button>
+    </div>
+    
+    <!-- Task 6: Progress bar -->
+    <div class="example">
+        <h2>6. Progress Bar</h2>
+        <div style="width:300px;height:20px;background:#ddd;">
+            <div id="progressBar" style="height:100%;width:0%;background:#27ae60;"></div>
+        </div>
+        <button onclick="startProgress()">Start Progress</button>
+    </div>
+    
+    <!-- Task 7: Bouncing ball -->
+    <div class="example">
+        <h2>7. Bouncing Ball</h2>
+        <div id="ball" style="width:50px;height:50px;background:#e74c3c;border-radius:50%;"></div>
+        <button onclick="bounceBall()">Bounce Ball</button>
+    </div>
+    
+    <!-- Task 8: Rotating loader -->
+    <div class="example">
+        <h2>8. Rotating Loader</h2>
+        <div id="loader" style="width:50px;height:50px;border:5px solid #ddd;border-top:5px solid #3498db;border-radius:50%;"></div>
+        <button onclick="rotateLoader()">Start Rotating</button>
+        <button onclick="stopLoader()">Stop Rotating</button>
+    </div>
+    
+    <!-- Task 9: Text color change -->
+    <div class="example">
+        <h2>9. Text Color Change</h2>
+        <p id="colorText">Watch my color change</p>
+        <button onclick="changeTextColor()">Change Color</button>
+    </div>
+    
+    <!-- Task 10: Pulse button -->
+    <div class="example">
+        <h2>10. Pulse Button</h2>
+        <button id="pulseBtn" onclick="pulseButton()">Pulse Button</button>
+    </div>
+    
+    <!-- Task 11: Pause on hover -->
+    <div class="example">
+        <h2>11. Pause on Hover</h2>
+        <div id="hoverBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <style>@keyframes move { 0%{transform:translateX(0);} 100%{transform:translateX(100px);} }</style>
+    </div>
+    
+    <!-- Task 12: Change speed -->
+    <div class="example">
+        <h2>12. Change Animation Speed</h2>
+        <div id="speedBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <button onclick="faster()">Faster</button>
+        <button onclick="slower()">Slower</button>
+    </div>
+    
+    <!-- Task 13: Run once -->
+    <div class="example">
+        <h2>13. Run Once on Load</h2>
+        <div id="onceBox" class="box"></div>
+    </div>
+    
+    <!-- Task 14: Alternate positions -->
+    <div class="example">
+        <h2>14. Alternate Positions</h2>
+        <div id="altBox" class="box"></div>
+        <button onclick="alternateBox()">Start Alternate</button>
+    </div>
+    
+    <!-- Task 15: Delayed start -->
+    <div class="example">
+        <h2>15. Delayed Start</h2>
+        <div id="delayBox" class="box"></div>
+        <button onclick="delayedAnimation()">Start with Delay</button>
+    </div>
+    
+    <!-- Task 16: Add/remove class -->
+    <div class="example">
+        <h2>16. Add/Remove Class</h2>
+        <div id="classBox" class="box"></div>
+        <button onclick="addAnimation()">Add Animation</button>
+        <button onclick="removeAnimation()">Remove Animation</button>
+    </div>
+    
+    <!-- Task 17: Scale and rotate -->
+    <div class="example">
+        <h2>17. Scale & Rotate</h2>
+        <div id="scaleBox" class="box" onmouseover="scaleRotate()" onmouseout="resetScale()">Hover Me</div>
+    </div>
+    
+    <!-- Task 18: Typing effect -->
+    <div class="example">
+        <h2>18. Typing Effect</h2>
+        <p id="typingText"></p>
+        <button onclick="typingEffect()">Start Typing</button>
+    </div>
+    
+    <!-- Task 19: Gradient background -->
+    <div class="example">
+        <h2>19. Gradient Animation</h2>
+        <div id="gradientBox" class="box"></div>
+        <button onclick="animateGradient()">Animate Gradient</button>
+    </div>
+    
+    <!-- Task 20: Shake box -->
+    <div class="example">
+        <h2>20. Shake Effect</h2>
+        <div id="shakeBox" class="box">Shake Me!</div>
+        <button onclick="shakeBox()">Shake Box</button>
+    </div>
+    
+    <!-- Task 21: Stop/restart -->
+    <div class="example">
+        <h2>21. Stop/Restart Animation</h2>
+        <div id="stopBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <button onclick="stopAnimation()">Stop</button>
+        <button onclick="restartAnimation()">Restart</button>
+    </div>
+    
+    <!-- Task 22: Fill bar -->
+    <div class="example">
+        <h2>22. Fill Bar Animation</h2>
+        <div style="width:300px;height:20px;background:#ddd;">
+            <div id="fillBar" style="height:100%;width:0%;background:#9b59b6;"></div>
+        </div>
+        <button onclick="fillBar()">Fill Bar</button>
+    </div>
+    
+    <!-- Task 23: Multiple with delays -->
+    <div class="example">
+        <h2>23. Multiple with Delays</h2>
+        <div class="delayBox" style="width:50px;height:50px;background:#3498db;margin:5px;display:inline-block;"></div>
+        <div class="delayBox" style="width:50px;height:50px;background:#e74c3c;margin:5px;display:inline-block;"></div>
+        <div class="delayBox" style="width:50px;height:50px;background:#27ae60;margin:5px;display:inline-block;"></div>
+        <button onclick="animateMultiple()">Animate Multiple</button>
+    </div>
+    
+    <!-- Task 24: Animation fill mode -->
+    <div class="example">
+        <h2>24. Animation Fill Mode</h2>
+        <div id="fillBox" class="box"></div>
+        <button onclick="animateFill()">Animate with Fill</button>
+    </div>
+    
+    <!-- Task 25: Opacity & position -->
+    <div class="example">
+        <h2>25. Opacity & Position</h2>
+        <div id="opacityBox" class="box" style="opacity:0;position:relative;"></div>
+        <button onclick="animateOpacity()">Animate</button>
+    </div>
+    
+    <!-- Task 26: Responsive layout -->
+    <div class="example">
+        <h2>26. Responsive Layout</h2>
+        <div id="layout">
+            <div style="padding:20px;background:#3498db;color:white;margin:5px;">Box 1</div>
+            <div style="padding:20px;background:#e74c3c;color:white;margin:5px;">Box 2</div>
+            <div style="padding:20px;background:#27ae60;color:white;margin:5px;">Box 3</div>
+        </div>
+        <button onclick="changeLayout()">Change Layout</button>
+    </div>
+    
+    <!-- Task 27: Change with screen size -->
+    <div class="example">
+        <h2>27. Change with Screen Size</h2>
+        <div id="responsiveBox" class="box"></div>
+        <p>Resize window to see animation change</p>
+    </div>
+    
+    <!-- Task 28: Disable on mobile -->
+    <div class="example">
+        <h2>28. Disable on Mobile</h2>
+        <div id="mobileBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <p class="mobile">Mobile: Animation disabled</p>
+        <p class="desktop">Desktop: Animation enabled</p>
+    </div>
+    
+    <!-- Task 29: Responsive navbar -->
+    <div class="example">
+        <h2>29. Responsive Navbar</h2>
+        <div id="navbar" style="background:#333;padding:10px;color:white;">
+            <button onclick="toggleMenu()" style="float:right;">☰ Menu</button>
+            <div id="menu" style="display:none;">
+                <div style="padding:10px;">Home</div>
+                <div style="padding:10px;">About</div>
+                <div style="padding:10px;">Contact</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task 30: Different duration -->
+    <div class="example">
+        <h2>30. Different Duration</h2>
+        <div id="durationBox" class="box"></div>
+        <button onclick="animateDuration()">Animate</button>
+    </div>
+    
+    <!-- Task 31: Card hover -->
+    <div class="example">
+        <h2>31. Card Hover Effects</h2>
+        <div class="card" style="width:150px;padding:20px;background:#f0f0f0;margin:10px;">
+            Hover Card
+        </div>
+    </div>
+    
+    <!-- Task 32: Grid to flex -->
+    <div class="example">
+        <h2>32. Grid to Flex Layout</h2>
+        <div id="layoutSwitch" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div style="padding:20px;background:#3498db;color:white;">Box A</div>
+            <div style="padding:20px;background:#e74c3c;color:white;">Box B</div>
+        </div>
+        <button onclick="switchLayout()">Switch Layout</button>
+    </div>
+    
+    <!-- Task 33: Mobile sidebar -->
+    <div class="example">
+        <h2>33. Mobile Sidebar</h2>
+        <button onclick="openSidebar()">Open Sidebar</button>
+        <div id="sidebar" style="width:0;height:100vh;background:#333;position:fixed;top:0;left:0;overflow:hidden;transition:width 0.3s;">
+            <button onclick="closeSidebar()" style="color:white;float:right;">X</button>
+            <div style="color:white;padding:20px;">Sidebar Content</div>
+        </div>
+    </div>
+    
+    <!-- Task 34: Animate reflow -->
+    <div class="example">
+        <h2>34. Animate Reflow</h2>
+        <div id="reflow" style="display:flex;flex-wrap:wrap;gap:10px;">
+            <div style="padding:20px;background:#3498db;color:white;">Item 1</div>
+            <div style="padding:20px;background:#e74c3c;color:white;">Item 2</div>
+        </div>
+        <button onclick="changeReflow()">Change Layout</button>
+    </div>
+    
+    <!-- Task 35: Image gallery -->
+    <div class="example">
+        <h2>35. Image Gallery</h2>
+        <img src="https://picsum.photos/100" style="width:100px;height:100px;margin:5px;">
+        <img src="https://picsum.photos/101" style="width:100px;height:100px;margin:5px;">
+        <img src="https://picsum.photos/102" style="width:100px;height:100px;margin:5px;">
+    </div>
+    
+    <!-- Task 36: Change direction -->
+    <div class="example">
+        <h2>36. Change Direction</h2>
+        <div id="directionBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <button onclick="changeDirection()">Change Direction</button>
+    </div>
+    
+    <!-- Task 37: Different text animation -->
+    <div class="example">
+        <h2>37. Different Text Animation</h2>
+        <p id="responsiveText">Animated Text</p>
+        <p>Resize window to see different animation</p>
+    </div>
+    
+    <!-- Task 38: Responsive banner -->
+    <div class="example">
+        <h2>38. Responsive Banner</h2>
+        <div id="banner" style="background:#3498db;color:white;padding:20px;text-align:center;">
+            Welcome Banner
+        </div>
+    </div>
+    
+    <!-- Task 39: Reduce motion -->
+    <div class="example">
+        <h2>39. Reduce Motion</h2>
+        <div id="motionBox" class="box" style="animation: move 2s infinite alternate;"></div>
+        <button onclick="reduceMotion()">Reduce Motion</button>
+    </div>
+    
+    <!-- Task 40: Button per device -->
+    <div class="example">
+        <h2>40. Button per Device</h2>
+        <button id="deviceButton">Click Me</button>
+    </div>
+    
+    <!-- Task 41: Animate height -->
+    <div class="example">
+        <h2>41. Animate Height</h2>
+        <div id="heightBox" style="height:50px;background:#3498db;overflow:hidden;">Content</div>
+        <button onclick="toggleHeight()">Toggle Height</button>
+    </div>
+    
+    <!-- Task 42: Responsive modal -->
+    <div class="example">
+        <h2>42. Responsive Modal</h2>
+        <button onclick="openModal()">Open Modal</button>
+        <div id="modal" style="display:none;position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border:1px solid #ddd;">
+            <p>Modal Content</p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+    
+    <!-- Task 43: Change timing -->
+    <div class="example">
+        <h2>43. Change Timing Function</h2>
+        <div id="timingBox" class="box"></div>
+        <button onclick="changeTiming('ease')">Ease</button>
+        <button onclick="changeTiming('linear')">Linear</button>
+    </div>
+    
+    <!-- Task 44: Footer links -->
+    <div class="example">
+        <h2>44. Footer Links</h2>
+        <div id="footer" style="background:#333;color:white;padding:20px;">
+            <div class="footer-link" style="padding:5px;">Link 1</div>
+            <div class="footer-link" style="padding:5px;">Link 2</div>
+        </div>
+    </div>
+    
+    <!-- Task 45: Menu items -->
+    <div class="example">
+        <h2>45. Menu Items</h2>
+        <div id="menuItems">
+            <div class="menu-item" style="padding:10px;background:#f0f0f0;margin:5px;">Menu 1</div>
+            <div class="menu-item" style="padding:10px;background:#f0f0f0;margin:5px;">Menu 2</div>
+        </div>
+    </div>
+    
+    <!-- Task 46: Scroll trigger -->
+    <div class="example">
+        <h2>46. Scroll Trigger</h2>
+        <div style="height:200px;overflow-y:scroll;">
+            <div style="height:400px;padding:20px;">
+                <p>Scroll down...</p>
+                <div id="scrollBox" class="box" style="opacity:0;margin-top:200px;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Task 47: Combine effects -->
+    <div class="example">
+        <h2>47. Combine Effects</h2>
+        <div id="combineBox" class="box"></div>
+        <button onclick="combineEffects()">Combine Effects</button>
+    </div>
+    
+    <!-- Task 48: Dashboard cards -->
+    <div class="example">
+        <h2>48. Dashboard Cards</h2>
+        <div class="dashboard-card" style="padding:20px;background:#f0f0f0;margin:10px;display:inline-block;">
+            Card 1
+        </div>
+        <div class="dashboard-card" style="padding:20px;background:#f0f0f0;margin:10px;display:inline-block;">
+            Card 2
+        </div>
+    </div>
+    
+    <!-- Task 49: Desktop only -->
+    <div class="example">
+        <h2>49. Desktop Only Animation</h2>
+        <div id="desktopBox" class="box"></div>
+    </div>
+    
+    <!-- Task 50: Full responsive -->
+    <div class="example">
+        <h2>50. Fully Responsive</h2>
+        <div id="fullPage">
+            <div style="padding:20px;background:#3498db;color:white;margin:5px;">Header</div>
+            <div style="padding:20px;background:#27ae60;color:white;margin:5px;">Content</div>
+            <div style="padding:20px;background:#e74c3c;color:white;margin:5px;">Footer</div>
+        </div>
+    </div>
+
+    <script>
+        // Task 1: Move left to right
+        let pos1 = 0;
+        function moveBox() {
+            const box = document.getElementById('box1');
+            pos1 = pos1 === 0 ? 200 : 0;
+            box.style.transform = `translateX(${pos1}px)`;
+            box.style.transition = 'transform 1s';
+        }
+        
+        // Task 2: Loading text
+        let loadingInterval;
+        function startLoading() {
+            let dots = 0;
+            const text = document.getElementById('loadingText');
+            loadingInterval = setInterval(() => {
+                dots = (dots + 1) % 4;
+                text.textContent = 'Loading' + '.'.repeat(dots);
+            }, 500);
+        }
+        function stopLoading() {
+            clearInterval(loadingInterval);
+            document.getElementById('loadingText').textContent = 'Loading';
+        }
+        
+        // Task 3: Fade in slide up
+        function fadeSlide() {
+            const box = document.getElementById('fadeBox');
+            box.style.opacity = '1';
+            box.style.transform = 'translateY(0)';
+            box.style.transition = 'opacity 1s, transform 1s';
+        }
+        
+        // Task 4: Click animation
+        function clickAnimation() {
+            const box = document.getElementById('clickBox');
+            box.style.transform = 'scale(0.5)';
+            box.style.transition = 'transform 0.3s';
+            setTimeout(() => {
+                box.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Task 5: Flip card
+        let flipped = false;
+        function flipCard() {
+            const card = document.getElementById('flipCard');
+            flipped = !flipped;
+            card.style.transform = flipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+            card.style.transition = 'transform 0.6s';
+        }
+        
+        // Task 6: Progress bar
+        function startProgress() {
+            const bar = document.getElementById('progressBar');
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = '100%';
+                bar.style.transition = 'width 2s';
+            }, 100);
+        }
+        
+        // Task 7: Bouncing ball
+        function bounceBall() {
+            const ball = document.getElementById('ball');
+            ball.style.transform = 'translateY(-50px)';
+            ball.style.transition = 'transform 0.3s';
+            setTimeout(() => {
+                ball.style.transform = 'translateY(0)';
+                ball.style.transition = 'transform 0.3s';
+            }, 300);
+        }
+        
+        // Task 8: Rotating loader
+        let rotateInterval;
+        function rotateLoader() {
+            const loader = document.getElementById('loader');
+            let rotation = 0;
+            rotateInterval = setInterval(() => {
+                rotation += 10;
+                loader.style.transform = `rotate(${rotation}deg)`;
+            }, 50);
+        }
+        function stopLoader() {
+            clearInterval(rotateInterval);
+        }
+        
+        // Task 9: Text color change
+        let colorIndex = 0;
+        function changeTextColor() {
+            const colors = ['red', 'blue', 'green', 'purple'];
+            const text = document.getElementById('colorText');
+            colorIndex = (colorIndex + 1) % colors.length;
+            text.style.color = colors[colorIndex];
+            text.style.transition = 'color 0.5s';
+        }
+        
+        // Task 10: Pulse button
+        function pulseButton() {
+            const btn = document.getElementById('pulseBtn');
+            btn.style.transform = 'scale(1.2)';
+            btn.style.transition = 'transform 0.3s';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        // Task 11: Pause on hover
+        const hoverBox = document.getElementById('hoverBox');
+        hoverBox.onmouseenter = () => {
+            hoverBox.style.animationPlayState = 'paused';
+        };
+        hoverBox.onmouseleave = () => {
+            hoverBox.style.animationPlayState = 'running';
+        };
+        
+        // Task 12: Change speed
+        function faster() {
+            document.getElementById('speedBox').style.animationDuration = '1s';
+        }
+        function slower() {
+            document.getElementById('speedBox').style.animationDuration = '3s';
+        }
+        
+        // Task 13: Run once on load
+        window.onload = function() {
+            const box = document.getElementById('onceBox');
+            box.style.transform = 'translateX(100px)';
+            box.style.transition = 'transform 1s';
+        };
+        
+        // Task 14: Alternate positions
+        let altPos = 0;
+        function alternateBox() {
+            const box = document.getElementById('altBox');
+            altPos = altPos === 0 ? 100 : 0;
+            box.style.transform = `translateX(${altPos}px)`;
+            box.style.transition = 'transform 1s';
+            setTimeout(alternateBox, 1000);
+        }
+        
+        // Task 15: Delayed start
+        function delayedAnimation() {
+            const box = document.getElementById('delayBox');
+            setTimeout(() => {
+                box.style.transform = 'translateX(100px)';
+                box.style.transition = 'transform 1s';
+            }, 1000);
+        }
+        
+        // Task 16: Add/remove class
+        function addAnimation() {
+            const box = document.getElementById('classBox');
+            box.style.animation = 'move 2s infinite alternate';
+        }
+        function removeAnimation() {
+            document.getElementById('classBox').style.animation = 'none';
+        }
+        
+        // Task 17: Scale and rotate
+        function scaleRotate() {
+            const box = document.getElementById('scaleBox');
+            box.style.transform = 'scale(1.2) rotate(45deg)';
+            box.style.transition = 'transform 0.3s';
+        }
+        function resetScale() {
+            document.getElementById('scaleBox').style.transform = 'scale(1) rotate(0deg)';
+        }
+        
+        // Task 18: Typing effect
+        function typingEffect() {
+            const text = "Hello, I'm typing...";
+            const element = document.getElementById('typingText');
+            element.textContent = '';
+            let i = 0;
+            const typing = setInterval(() => {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typing);
+                }
+            }, 100);
+        }
+        
+        // Task 19: Gradient background
+        let gradientPos = 0;
+        function animateGradient() {
+            const box = document.getElementById('gradientBox');
+            gradientPos = (gradientPos + 20) % 100;
+            box.style.background = `linear-gradient(${gradientPos}deg, #3498db, #e74c3c)`;
+            setTimeout(animateGradient, 100);
+        }
+        
+        // Task 20: Shake box
+        function shakeBox() {
+            const box = document.getElementById('shakeBox');
+            box.style.transform = 'translateX(10px)';
+            box.style.transition = 'transform 0.1s';
+            setTimeout(() => {
+                box.style.transform = 'translateX(-10px)';
+                setTimeout(() => {
+                    box.style.transform = 'translateX(0)';
+                }, 100);
+            }, 100);
+        }
+        
+        // Task 21: Stop/restart
+        function stopAnimation() {
+            document.getElementById('stopBox').style.animationPlayState = 'paused';
+        }
+        function restartAnimation() {
+            document.getElementById('stopBox').style.animationPlayState = 'running';
+        }
+        
+        // Task 22: Fill bar
+        function fillBar() {
+            const bar = document.getElementById('fillBar');
+            bar.style.width = '0%';
+            setTimeout(() => {
+                bar.style.width = '100%';
+                bar.style.transition = 'width 2s';
+            }, 100);
+        }
+        
+        // Task 23: Multiple with delays
+        function animateMultiple() {
+            const boxes = document.querySelectorAll('.delayBox');
+            boxes.forEach((box, index) => {
+                setTimeout(() => {
+                    box.style.transform = 'translateY(-20px)';
+                    box.style.transition = 'transform 0.5s';
+                    setTimeout(() => {
+                        box.style.transform = 'translateY(0)';
+                    }, 500);
+                }, index * 200);
+            });
+        }
+        
+        // Task 24: Animation fill mode
+        function animateFill() {
+            const box = document.getElementById('fillBox');
+            box.style.animation = 'move 2s forwards';
+        }
+        
+        // Task 25: Opacity & position
+        function animateOpacity() {
+            const box = document.getElementById('opacityBox');
+            box.style.opacity = '1';
+            box.style.left = '100px';
+            box.style.transition = 'opacity 1s, left 1s';
+        }
+        
+        // Task 26: Responsive layout
+        function changeLayout() {
+            const layout = document.getElementById('layout');
+            layout.style.display = layout.style.display === 'flex' ? 'block' : 'flex';
+            if (layout.style.display === 'flex') {
+                layout.style.flexDirection = 'column';
+            }
+        }
+        
+        // Task 27: Change with screen size
+        window.onresize = function() {
+            const box = document.getElementById('responsiveBox');
+            if (window.innerWidth < 600) {
+                box.style.animation = 'move 1s infinite alternate';
+            } else {
+                box.style.animation = 'move 2s infinite alternate';
+            }
+        };
+        
+        // Task 28: Disable on mobile
+        window.onload = function() {
+            const box = document.getElementById('mobileBox');
+            if (window.innerWidth < 600) {
+                box.style.animation = 'none';
+            }
+        };
+        
+        // Task 29: Responsive navbar
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+        
+        // Task 30: Different duration
+        function animateDuration() {
+            const box = document.getElementById('durationBox');
+            const duration = window.innerWidth < 600 ? '1s' : '2s';
+            box.style.animation = `move ${duration} infinite alternate`;
+        }
+        
+        // Task 31: Card hover
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.onmouseenter = () => {
+                card.style.transform = 'scale(1.1)';
+                card.style.transition = 'transform 0.3s';
+            };
+            card.onmouseleave = () => {
+                card.style.transform = 'scale(1)';
+            };
+        });
+        
+        // Task 32: Grid to flex
+        function switchLayout() {
+            const layout = document.getElementById('layoutSwitch');
+            layout.style.display = layout.style.display === 'flex' ? 'grid' : 'flex';
+        }
+        
+        // Task 33: Mobile sidebar
+        function openSidebar() {
+            if (window.innerWidth < 600) {
+                document.getElementById('sidebar').style.width = '200px';
+            }
+        }
+        function closeSidebar() {
+            document.getElementById('sidebar').style.width = '0';
+        }
+        
+        // Task 34: Animate reflow
+        function changeReflow() {
+            const reflow = document.getElementById('reflow');
+            reflow.style.flexDirection = reflow.style.flexDirection === 'column' ? 'row' : 'column';
+            reflow.style.transition = 'flex-direction 0.3s';
+        }
+        
+        // Task 35: Image gallery
+        const images = document.querySelectorAll('img');
+        images.forEach(img => {
+            img.onmouseenter = () => {
+                img.style.transform = 'scale(1.2)';
+                img.style.transition = 'transform 0.3s';
+            };
+            img.onmouseleave = () => {
+                img.style.transform = 'scale(1)';
+            };
+        });
+        
+        // Task 36: Change direction
+        function changeDirection() {
+            const box = document.getElementById('directionBox');
+            box.style.animationDirection = box.style.animationDirection === 'alternate-reverse' ? 'alternate' : 'alternate-reverse';
+        }
+        
+        // Task 37: Different text animation
+        window.onresize = function() {
+            const text = document.getElementById('responsiveText');
+            if (window.innerWidth < 600) {
+                text.style.animation = 'none';
+                text.style.color = 'red';
+            } else {
+                text.style.animation = 'move 2s infinite alternate';
+            }
+        };
+        
+        // Task 38: Responsive banner
+        window.onresize = function() {
+            const banner = document.getElementById('banner');
+            if (window.innerWidth < 600) {
+                banner.style.fontSize = '16px';
+                banner.style.padding = '10px';
+            } else {
+                banner.style.fontSize = '24px';
+                banner.style.padding = '20px';
+            }
+        };
+        
+        // Task 39: Reduce motion
+        function reduceMotion() {
+            const box = document.getElementById('motionBox');
+            box.style.animationDuration = '4s';
+        }
+        
+        // Task 40: Button per device
+        const deviceBtn = document.getElementById('deviceButton');
+        deviceBtn.onclick = function() {
+            if (window.innerWidth < 600) {
+                deviceBtn.style.transform = 'translateY(5px)';
+                deviceBtn.style.transition = 'transform 0.3s';
+            } else {
+                deviceBtn.style.transform = 'scale(1.1)';
+                deviceBtn.style.transition = 'transform 0.3s';
+            }
+            setTimeout(() => {
+                deviceBtn.style.transform = 'none';
+            }, 300);
+        };
+        
+        // Task 41: Animate height
+        function toggleHeight() {
+            const box = document.getElementById('heightBox');
+            box.style.height = box.style.height === '100px' ? '50px' : '100px';
+            box.style.transition = 'height 0.5s';
+        }
+        
+        // Task 42: Responsive modal
+        function openModal() {
+            const modal = document.getElementById('modal');
+            modal.style.display = 'block';
+            if (window.innerWidth < 600) {
+                modal.style.width = '90%';
+            } else {
+                modal.style.width = '300px';
+            }
+        }
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        // Task 43: Change timing
+        function changeTiming(timing) {
+            const box = document.getElementById('timingBox');
+            box.style.transition = `transform 1s ${timing}`;
+            box.style.transform = 'translateX(100px)';
+            setTimeout(() => {
+                box.style.transform = 'translateX(0)';
+            }, 1000);
+        }
+        
+        // Task 44: Footer links
+        const footerLinks = document.querySelectorAll('.footer-link');
+        footerLinks.forEach(link => {
+            link.onmouseenter = () => {
+                link.style.color = '#3498db';
+                link.style.transition = 'color 0.3s';
+            };
+            link.onmouseleave = () => {
+                link.style.color = 'white';
+            };
+        });
+        
+        // Task 45: Menu items
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            if (window.innerWidth < 600) {
+                item.onclick = () => {
+                    item.style.transform = 'translateX(10px)';
+                    item.style.transition = 'transform 0.3s';
+                    setTimeout(() => {
+                        item.style.transform = 'translateX(0)';
+                    }, 300);
+                };
+            } else {
+                item.onmouseenter = () => {
+                    item.style.transform = 'scale(1.05)';
+                    item.style.transition = 'transform 0.3s';
+                };
+                item.onmouseleave = () => {
+                    item.style.transform = 'scale(1)';
+                };
+            }
+        });
+        
+        // Task 46: Scroll trigger
+        const scrollBox = document.getElementById('scrollBox');
+        const scrollContainer = scrollBox.parentElement.parentElement;
+        scrollContainer.onscroll = function() {
+            if (scrollContainer.scrollTop > 150) {
+                scrollBox.style.opacity = '1';
+                scrollBox.style.transform = 'translateY(0)';
+                scrollBox.style.transition = 'opacity 1s, transform 1s';
+            }
+        };
+        
+        // Task 47: Combine effects
+        function combineEffects() {
+            const box = document.getElementById('combineBox');
+            box.style.transform = 'translateX(100px) rotate(180deg) scale(1.5)';
+            box.style.opacity = '0.5';
+            box.style.transition = 'all 1s';
+            setTimeout(() => {
+                box.style.transform = 'translateX(0) rotate(0deg) scale(1)';
+                box.style.opacity = '1';
+            }, 1000);
+        }
+        
+        // Task 48: Dashboard cards
+        const dashboardCards = document.querySelectorAll('.dashboard-card');
+        dashboardCards.forEach(card => {
+            card.onmouseenter = () => {
+                card.style.transform = 'translateY(-10px)';
+                card.style.boxShadow = '0 10px 20px rgba(0,0,0,0.2)';
+                card.style.transition = 'transform 0.3s, box-shadow 0.3s';
+            };
+            card.onmouseleave = () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = 'none';
+            };
+        });
+        
+        // Task 49: Desktop only
+        if (window.innerWidth > 600) {
+            const desktopBox = document.getElementById('desktopBox');
+            desktopBox.style.animation = 'move 2s infinite alternate';
+        }
+        
+        // Task 50: Full responsive
+        window.onresize = function() {
+            const page = document.getElementById('fullPage');
+            if (window.innerWidth < 600) {
+                page.style.fontSize = '14px';
+            } else if (window.innerWidth < 900) {
+                page.style.fontSize = '16px';
+            } else {
+                page.style.fontSize = '18px';
+            }
+        };
+    </script>
+</body>
+</html>
